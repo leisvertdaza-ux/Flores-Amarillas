@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="icon" href="img/flowers.png" type="image/x-icon" />
+    <title>Flores Amarillas</title>
+    <style>
+        /* Estilos base */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #0a2e38 0%, #1a5a6a 100%);
+            font-family: 'Arial', sans-serif;
+            color: #fff;
+        }
+        
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Estilos para los créditos en las esquinas - RESPONSIVOS */
+        .credito-esquina {
+            position: fixed;
+            z-index: 20;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.8);
+            color: #ffeb3b;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            backdrop-filter: blur(3px);
+            animation: glow 3s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+        }
+        
+        .credito-izquierda {
+            top: 15px;
+            left: 15px;
+        }
+        
+        .credito-derecha {
+            top: 15px;
+            right: 15px;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 8px rgba(255, 235, 59, 0.8);
+                box-shadow: 0 0 15px rgba(255, 235, 59, 0.3);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(255, 235, 59, 1);
+                box-shadow: 0 0 25px rgba(255, 235, 59, 0.5);
+            }
+        }
+        
+        /* Título responsivo */
+        .titulo {
+            text-align: center;
+            margin-bottom: 2rem;
+            z-index: 10;
+            text-shadow: 0 0 10px rgba(255, 255, 200, 0.7);
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+        
+        /* Letras de canción responsivas */
+        #lyrics {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            color: #ffeb3b;
+            text-shadow: 0 0 5px rgba(255, 235, 59, 0.7);
+            opacity: 0;
+            animation: fadeIn 3s ease-in-out forwards;
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .night {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%);
+            z-index: 1;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        /* Flores pequeñas responsivas */
+        .flower-small {
+            position: absolute;
+            z-index: 5;
+        }
+        
+        .flower-small .petals {
+            position: relative;
+            animation: sway 4s infinite ease-in-out;
+        }
+        
+        .flower-small .petal {
+            position: absolute;
+            background: #ffeb3b;
+            border-radius: 50% 0;
+            transform-origin: bottom right;
+        }
+        
+        .flower-small .center {
+            position: absolute;
+            background: #ff9800;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        
+        .flower-small .stem {
+            position: absolute;
+            background: #2e7d32;
+            z-index: 1;
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        
+        /* Luciérnagas responsivas */
+        .firefly {
+            position: absolute;
+            background: #ffeb3b;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px #ffeb3b;
+            animation: fly 15s infinite linear;
+            z-index: 3;
+        }
+        
+        @keyframes fly {
+            0% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(100px, -100px);
+                opacity: 0;
+            }
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        
+        /* DESKTOP/LAPTOP - Por defecto */
+        .credito-esquina {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+        }
+        
+        .titulo {
+            max-width: 80%;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            padding: 1.5rem;
+        }
+        
+        #lyrics {
+            top: 80px;
+            font-size: 1.2rem;
+        }
+        
+        .flower-small .petals {
+            width: 30px;
+            height: 30px;
+        }
+        
+        .flower-small .petal {
+            width: 15px;
+            height: 15px;
+        }
+        
+        .flower-small .center {
+            width: 10px;
+            height: 10px;
+            top: 10px;
+            left: 10px;
+        }
+        
+        .flower-small .stem {
+            width: 3px;
+            height: 40px;
+            top: 30px;
+            left: 13.5px;
+        }
+        
+        .firefly {
+            width: 5px;
+            height: 5px;
+        }
+        
+        /* TABLETS - Horizontal (768px - 1024px) */
+        @media screen and (max-width: 1024px) and (min-width: 769px) {
+            .credito-esquina {
+                font-size: 0.85rem;
+                padding: 7px 11px;
+                top: 12px;
+            }
+            
+            .credito-izquierda {
+                left: 12px;
+            }
+            
+            .credito-derecha {
+                right: 12px;
+            }
+            
+            .titulo {
+                max-width: 85%;
+                font-size: 1.4rem;
+                line-height: 1.5;
+                padding: 1.3rem;
+                margin-bottom: 1.8rem;
+            }
+            
+            #lyrics {
+                top: 70px;
+                font-size: 1.1rem;
+                padding: 0 10px;
+            }
+            
+            .flower-small .petals {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .flower-small .petal {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .flower-small .center {
+                width: 9px;
+                height: 9px;
+                top: 9.5px;
+                left: 9.5px;
+            }
+            
+            .flower-small .stem {
+                width: 2.5px;
+                height: 35px;
+                top: 28px;
+                left: 12.75px;
+            }
+            
+            .firefly {
+                width: 4.5px;
+                height: 4.5px;
+            }
+        }
+        
+        /* TABLETS - Vertical (481px - 768px) */
+        @media screen and (max-width: 768px) and (min-width: 481px) {
+            .credito-esquina {
+                font-size: 0.8rem;
+                padding: 6px 10px;
+                top: 10px;
+            }
+            
+            .credito-izquierda {
+                left: 10px;
+            }
+            
+            .credito-derecha {
+                right: 10px;
+            }
+            
+            .titulo {
+                max-width: 90%;
+                font-size: 1.3rem;
+                line-height: 1.4;
+                padding: 1.2rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            #lyrics {
+                top: 60px;
+                font-size: 1rem;
+                padding: 0 15px;
+            }
+            
+            .flower-small .petals {
+                width: 25px;
+                height: 25px;
+            }
+            
+            .flower-small .petal {
+                width: 12px;
+                height: 12px;
+            }
+            
+            .flower-small .center {
+                width: 8px;
+                height: 8px;
+                top: 8.5px;
+                left: 8.5px;
+            }
+            
+            .flower-small .stem {
+                width: 2px;
+                height: 30px;
+                top: 25px;
+                left: 11.5px;
+            }
+            
+            .firefly {
+                width: 4px;
+                height: 4px;
+            }
+        }
+        
+        /* MÓVILES - Horizontal (376px - 480px) */
+        @media screen and (max-width: 480px) and (orientation: landscape) {
+            .credito-esquina {
+                font-size: 0.7rem;
+                padding: 5px 8px;
+                top: 8px;
+            }
+            
+            .credito-izquierda {
+                left: 8px;
+            }
+            
+            .credito-derecha {
+                right: 8px;
+            }
+            
+            .titulo {
+                max-width: 85%;
+                font-size: 1rem;
+                line-height: 1.3;
+                padding: 0.8rem;
+                margin-bottom: 1rem;
+            }
+            
+            #lyrics {
+                top: 45px;
+                font-size: 0.9rem;
+                padding: 0 10px;
+            }
+            
+            .flower-small .petals {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .flower-small .petal {
+                width: 10px;
+                height: 10px;
+            }
+            
+            .flower-small .center {
+                width: 6px;
+                height: 6px;
+                top: 7px;
+                left: 7px;
+            }
+            
+            .flower-small .stem {
+                width: 1.5px;
+                height: 25px;
+                top: 20px;
+                left: 9.25px;
+            }
+            
+            .firefly {
+                width: 3.5px;
+                height: 3.5px;
+            }
+        }
+        
+        /* MÓVILES - Vertical (hasta 480px) */
+        @media screen and (max-width: 480px) and (orientation: portrait) {
+            .credito-esquina {
+                font-size: 0.75rem;
+                padding: 6px 8px;
+                top: 10px;
+                border-radius: 8px;
+            }
+            
+            .credito-izquierda {
+                left: 10px;
+            }
+            
+            .credito-derecha {
+                right: 10px;
+            }
+            
+            .titulo {
+                max-width: 95%;
+                font-size: 1.1rem;
+                line-height: 1.4;
+                padding: 1rem;
+                margin-bottom: 1.2rem;
+                border-radius: 12px;
+            }
+            
+            #lyrics {
+                top: 55px;
+                font-size: 0.95rem;
+                padding: 0 20px;
+            }
+            
+            .flower-small .petals {
+                width: 22px;
+                height: 22px;
+            }
+            
+            .flower-small .petal {
+                width: 11px;
+                height: 11px;
+            }
+            
+            .flower-small .center {
+                width: 7px;
+                height: 7px;
+                top: 7.5px;
+                left: 7.5px;
+            }
+            
+            .flower-small .stem {
+                width: 2px;
+                height: 28px;
+                top: 22px;
+                left: 10px;
+            }
+            
+            .firefly {
+                width: 3.5px;
+                height: 3.5px;
+            }
+        }
+        
+        /* MÓVILES MUY PEQUEÑOS (hasta 375px) */
+        @media screen and (max-width: 375px) {
+            .credito-esquina {
+                font-size: 0.7rem;
+                padding: 5px 7px;
+                top: 8px;
+            }
+            
+            .credito-izquierda {
+                left: 8px;
+            }
+            
+            .credito-derecha {
+                right: 8px;
+            }
+            
+            .titulo {
+                max-width: 98%;
+                font-size: 1rem;
+                line-height: 1.3;
+                padding: 0.9rem;
+                margin-bottom: 1rem;
+            }
+            
+            #lyrics {
+                top: 50px;
+                font-size: 0.9rem;
+                padding: 0 15px;
+            }
+            
+            .flower-small .petals {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .flower-small .petal {
+                width: 10px;
+                height: 10px;
+            }
+            
+            .flower-small .center {
+                width: 6px;
+                height: 6px;
+                top: 7px;
+                left: 7px;
+            }
+            
+            .flower-small .stem {
+                width: 1.5px;
+                height: 25px;
+                top: 20px;
+                left: 9.25px;
+            }
+            
+            .firefly {
+                width: 3px;
+                height: 3px;
+            }
+        }
+        
+        /* MÓVILES EXTRA PEQUEÑOS (hasta 320px) */
+        @media screen and (max-width: 320px) {
+            .credito-esquina {
+                font-size: 0.65rem;
+                padding: 4px 6px;
+                top: 5px;
+            }
+            
+            .credito-izquierda {
+                left: 5px;
+            }
+            
+            .credito-derecha {
+                right: 5px;
+            }
+            
+            .titulo {
+                max-width: 98%;
+                font-size: 0.9rem;
+                line-height: 1.2;
+                padding: 0.8rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            #lyrics {
+                top: 45px;
+                font-size: 0.85rem;
+                padding: 0 10px;
+            }
+            
+            .flower-small .petals {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .flower-small .petal {
+                width: 9px;
+                height: 9px;
+            }
+            
+            .flower-small .center {
+                width: 5px;
+                height: 5px;
+                top: 6.5px;
+                left: 6.5px;
+            }
+            
+            .flower-small .stem {
+                width: 1.5px;
+                height: 22px;
+                top: 18px;
+                left: 8.25px;
+            }
+            
+            .firefly {
+                width: 2.5px;
+                height: 2.5px;
+            }
+        }
+    </style>
+</head>
+<body class="container">
+    <!-- Créditos en las esquinas -->
+    <div class="credito-esquina credito-izquierda">
+        💖 Hecho por mi: leisvert
+    </div>
+    <div class="credito-esquina credito-derecha">
+        🌻 Para ti mi amor
+    </div>
+
+    <audio src="sound/flores-amarillas.m4a" autoplay loop></audio>
+    
+    <div id="lyrics">
+        <!-- Las letras de la canción aparecerán aquí -->
+    </div>
+    
+    <h1 class="titulo">Estas flores amarillas son un reflejo de la alegría que traes a mi vida. <br> <br>
+      Gracias por iluminar mis días con tu presencia.</h1>
+  
+    <div class="night"></div>
+    
+    <!-- Estrellas en el fondo -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Luciérnagas -->
+    <div id="fireflies"></div>
+    
+    <!-- Flores pequeñas adicionales -->
+    <div id="small-flowers"></div>
+    
+    <div class="flowers">
+        <!-- Las flores principales permanecen SIN cambios -->
+        <div class="flower flower--1">
+            <div class="flower__leafs flower__leafs--1">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+                <div class="flower__line__leaf flower__line__leaf--5"></div>
+                <div class="flower__line__leaf flower__line__leaf--6"></div>
+            </div>
+        </div>
+
+        <div class="flower flower--2">
+            <div class="flower__leafs flower__leafs--2">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+        </div>
+
+        <div class="flower flower--3">
+            <div class="flower__leafs flower__leafs--3">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+        </div>
+
+        <div class="flower flower--4">
+            <div class="flower__leafs flower__leafs--3">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+        </div>
+
+        <div class="flower flower--5">
+            <div class="flower__leafs flower__leafs--2">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+        </div>
+
+        <div class="flower flower--6">
+            <div class="flower__leafs flower__leafs--3">
+                <div class="flower__leaf flower__leaf--1"></div>
+                <div class="flower__leaf flower__leaf--2"></div>
+                <div class="flower__leaf flower__leaf--3"></div>
+                <div class="flower__leaf flower__leaf--4"></div>
+                <div class="flower__white-circle"></div>
+
+                <div class="flower__light flower__light--1"></div>
+                <div class="flower__light flower__light--2"></div>
+                <div class="flower__light flower__light--3"></div>
+                <div class="flower__light flower__light--4"></div>
+                <div class="flower__light flower__light--5"></div>
+                <div class="flower__light flower__light--6"></div>
+                <div class="flower__light flower__light--7"></div>
+                <div class="flower__light flower__light--8"></div>
+            </div>
+            <div class="flower__line">
+                <div class="flower__line__leaf flower__line__leaf--1"></div>
+                <div class="flower__line__leaf flower__line__leaf--2"></div>
+                <div class="flower__line__leaf flower__line__leaf--3"></div>
+                <div class="flower__line__leaf flower__line__leaf--4"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Crear estrellas con tamaño responsivo
+        const starsContainer = document.getElementById('stars');
+        const screenWidth = window.innerWidth;
+        let starCount = 100;
+        let maxStarSize = 3;
+        
+        // Ajustar cantidad y tamaño de estrellas según el dispositivo
+        if (screenWidth <= 320) {
+            starCount = 60;
+            maxStarSize = 2;
+        } else if (screenWidth <= 480) {
+            starCount = 70;
+            maxStarSize = 2.5;
+        } else if (screenWidth <= 768) {
+            starCount = 80;
+            maxStarSize = 2.8;
+        }
+        
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const starSize = Math.random() * maxStarSize + 0.5;
+            star.style.width = starSize + 'px';
+            star.style.height = starSize + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+        
+        // Crear flores pequeñas adicionales con cantidad responsiva
+        const smallFlowersContainer = document.getElementById('small-flowers');
+        let flowerCount = 15;
+        
+        if (screenWidth <= 480) {
+            flowerCount = 8;
+        } else if (screenWidth <= 768) {
+            flowerCount = 12;
+        }
+        
+        for (let i = 0; i < flowerCount; i++) {
+            const flower = document.createElement('div');
+            flower.classList.add('flower-small');
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.bottom = Math.random() * 30 + '%';
+            flower.style.animationDelay = Math.random() * 2 + 's';
+            
+            const petals = document.createElement('div');
+            petals.classList.add('petals');
+            
+            // Crear pétalos
+            for (let j = 0; j < 8; j++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.transform = `rotate(${j * 45}deg)`;
+                petals.appendChild(petal);
+            }
+            
+            const center = document.createElement('div');
+            center.classList.add('center');
+            
+            const stem = document.createElement('div');
+            stem.classList.add('stem');
+            
+            flower.appendChild(petals);
+            flower.appendChild(center);
+            flower.appendChild(stem);
+            smallFlowersContainer.appendChild(flower);
+        }
+        
+        // Crear luciérnagas con cantidad responsiva
+        const firefliesContainer = document.getElementById('fireflies');
+        let fireflyCount = 10;
+        
+        if (screenWidth <= 480) {
+            fireflyCount = 5;
+        } else if (screenWidth <= 768) {
+            fireflyCount = 7;
+        }
+        
+        for (let i = 0; i < fireflyCount; i++) {
+            const firefly = document.createElement('div');
+            firefly.classList.add('firefly');
+            firefly.style.left = Math.random() * 100 + '%';
+            firefly.style.top = Math.random() * 100 + '%';
+            firefly.style.animationDelay = Math.random() * 15 + 's';
+            firefliesContainer.appendChild(firefly);
+        }
+        
+        // Efecto de letras de canción
+        const lyricsContainer = document.getElementById('lyrics');
+        const lyrics = [
+            "Flores amarillas en el jardín...",
+            "Brillan con la luz del atardecer...",
+            "Tu sonrisa ilumina mi camino...",
+            "Como estas flores en primavera..."
+        ];
+        
+        let currentLyric = 0;
+        function showNextLyric() {
+            lyricsContainer.textContent = lyrics[currentLyric];
+            lyricsContainer.style.opacity = 1;
+            
+            setTimeout(() => {
+                lyricsContainer.style.opacity = 0;
+                currentLyric = (currentLyric + 1) % lyrics.length;
+                
+                setTimeout(showNextLyric, 2000);
+            }, 4000);
+        }
+        
+        // Iniciar la secuencia de letras después de un breve retraso
+        setTimeout(showNextLyric, 1000);
+        
+        // Función para recalcular elementos al cambiar orientación
+        function handleOrientationChange() {
+            // Esperar a que se complete el cambio de orientación
+            setTimeout(() => {
+                // Recalcular estrellas si es necesario
+                const newScreenWidth = window.innerWidth;
+                
+                // Opcional: reajustar elementos dinámicamente
+                if (Math.abs(newScreenWidth - screenWidth) > 200) {
+                    location.reload(); // Recargar solo si el cambio es significativo
+                }
+            }, 500);
+        }
+        
+    </script>
+    
+    <script src="anim.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
